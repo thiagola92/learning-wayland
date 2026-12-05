@@ -43,4 +43,7 @@ wayland-scanner private-code wayland.xml protocol.c
 
 ## references
 - https://wayland-book.com/introduction.html
+- https://wayland.freedesktop.org/docs/book/Foreword.html
+- https://wayland.app/protocols/
+- https://github.com/bugaevc/writing-wayland-clients/blob/beyond-the-black-square/main.c
 - https://gaultier.github.io/blog/wayland_from_scratch.html
