@@ -5,13 +5,12 @@
 int main(void) {
   struct wl_display *display = wl_display_connect(NULL);
 
-  if (display) {
-    printf("Ok\n");
-  } else {
+  if (!display) {
     printf("Error\n");
   }
 
-  // Error or not, we need to disconnect to free memory.
+  printf("Ok\n");
+
   wl_display_disconnect(display);
 
   return 0;

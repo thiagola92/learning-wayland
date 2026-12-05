@@ -18,13 +18,12 @@ void on_global_registry_remove(void *data, struct wl_registry *registry,
 int main(void) {
   struct wl_display *display = wl_display_connect(NULL);
 
-  if (display) {
-    printf("Ok\n");
-  } else {
+  if (!display) {
     printf("Error\n");
-    wl_display_disconnect(display);
-    return 0;
+    return 1;
   }
+
+  printf("Ok\n");
 
   struct wl_registry *registry = wl_display_get_registry(display);
   struct wl_registry_listener listener = {
