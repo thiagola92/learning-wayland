@@ -41,9 +41,13 @@ wayland-scanner server-header wayland.xml protocol.h
 wayland-scanner private-code wayland.xml protocol.c
 ```
 
+### trace
+Set the environment variable `WAYLAND_DEBUG` to `1` to trace the wayland exchange of messages.  
+
 ## references
 - https://wayland-book.com/introduction.html
 - https://wayland.freedesktop.org/docs/book/Foreword.html
 - https://wayland.app/protocols/
 - https://github.com/bugaevc/writing-wayland-clients/blob/beyond-the-black-square/main.c
 - https://gaultier.github.io/blog/wayland_from_scratch.html
+- https://www.youtube.com/watch?v=9OfcqNACohw

@@ -15,7 +15,8 @@ void on_global_registry(
 		compositor = wl_registry_bind(registry, name, &wl_compositor_interface, version);
 	}
 
-	printf("on_global_registry: %s\n", interface);
+	// Let's print more details to learn more about it.
+	printf("on_global_registry:\n\tinterface: %s\n\tversion: %d\n\tname: %d\n", interface, version, name);
 }
 
 void on_global_registry_remove(void* data, struct wl_registry* registry, uint32_t name) {
