@@ -11,6 +11,10 @@ struct application {
 	struct wl_display* display;
 	struct wl_registry* registry;
 	struct wl_compositor* compositor;
+	// We will only have one surface for now but a compositor could have multiple surface.
+	// A surface is a rectangular area with one specific role, the role can be:
+	// 		be a window, be your mouse, be your wallpaper, be the drag icon, ...
+	struct wl_surface* surface;
 };
 
 void on_global_registry(
@@ -39,8 +43,6 @@ int main(void) {
 		return 1;
 	}
 
-	printf("Ok\n");
-
 	app.registry = wl_display_get_registry(app.display);
 
 	struct wl_registry_listener listener = {
@@ -57,6 +59,9 @@ int main(void) {
 	} else {
 		printf("Got compositor\n");
 	}
+
+	// Make the compositor create the surface for us to use.
+	app.surface = wl_compositor_create_surface(app.compositor);
 
 	wl_display_disconnect(app.display);
 
