@@ -65,7 +65,7 @@ int main(void) {
 	// 		- Each pixel will be 4 bytes (Alpha, Red, Green, Blue).
 	// 		- Reserver enough memory for two windows, so we can make double-buffering.
 	// 			- Draw in one while the other is being used display,
-	// 			we swap both when we finish drawing in one.
+	// 			  we swap both when we finish drawing in one.
 	// 				- Swapping is just changing the address of the pointer so it is fast.
 	int width = 1920;
 	int height = 1080;
