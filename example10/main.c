@@ -72,7 +72,7 @@ int main(void) {
 
 	// Prepare a full white image.
 	uint32_t* pixels = (uint32_t*)&pool_data[offset];
-	memset(pixels, 0, width * height * 4);
+	memset(pixels, 255, width * height * 4);
 
 	// Now let's prepare our surface to be draw.
 	// - Tell the surface to use this buffer to draw.

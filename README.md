@@ -1,28 +1,29 @@
 # learning-wayland
+> [!NOTE]
+> Only in the example 14 you will, finally, see something in the screen.
 
 ## install
 Install Wayland client and Wayland headers file (`.h` files)  
 
-### Ubuntu  
-```bash
-sudo apt install libwayland-client0 libwayland-dev
-```
-
-### Fedora  
 ```bash
 sudo dnf install libwayland-client wayland-devel
 ```
 
-## compiling
+Install Wayland protocols (e.g. xdg-shell):  
 
-### GCC  
 ```bash
-gcc -o main main.c -lwayland-client
+sudo dnf install wayland-protocols-devel
 ```
 
-### Clang  
+## compiling
+Minimum for compilation:  
 ```bash
 clang -o main main.c -lwayland-client
+```
+
+Remember to add others files in more complex examples:  
+```bash
+clang -o main main.c xdg-shell-protocol.c -lwayland-client
 ```
 
 ## curiosities
@@ -41,8 +42,14 @@ wayland-scanner server-header wayland.xml protocol.h
 wayland-scanner private-code wayland.xml protocol.c
 ```
 
+You may need to generate others files like this. For example, if you are going to use xdg-shell.  
+
 ### trace
 Set the environment variable `WAYLAND_DEBUG` to `1` to trace the wayland exchange of messages.  
+
+```bash
+export WAYLAND_DEBUG=1
+```
 
 ## references
 - https://wayland-book.com/introduction.html
